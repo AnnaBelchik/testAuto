@@ -1,0 +1,65 @@
+# ===== Maven =====
+target/
+*.log
+
+# ===== IntelliJ IDEA =====
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+
+# ===== Allure =====
+allure-results/
+allure-report/
+
+# ===== Selenide / Selenium =====
+screenshots/
+selenide-reports/
+downloads/
+
+# ===== Test artifacts =====
+test-output/
+reports/
+
+# ===== Environment / secrets =====
+.env
+*.properties
+!application.properties
+!config.properties
+
+# ===== Node / frontend tools =====
+node_modules/
+
+# ===== Temporary files =====
+*.tmp
+*.swp
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
