@@ -1,42 +1,32 @@
 package tests;
 
-import com.codeborne.selenide.Configuration;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import pages.DashboardPage;
+import pages.LoginPage;
+import steps.LoginPageSteps;
 
-import static com.codeborne.selenide.Selenide.*;
-import static com.codeborne.selenide.Condition.*;
+public class LoginPageTest extends BaseTest {
 
-public class LoginPageTest {
+    @Test
+    public void loginWithValidCredsTest() {
+        LoginPage loginPage = new LoginPage();
+        loginPage.verifyLoginPageElements();
+        LoginPageSteps loginPageSteps = new LoginPageSteps(loginPage);
+        loginPageSteps.loginWithValidCreds();
 
-    @BeforeMethod
-    public void setUp() {
-        Configuration.browser = "chrome";
-        Configuration.headless = false;
+        DashboardPage dashboardPage = new DashboardPage();
+        dashboardPage.verifyDashboardPageVisible();
     }
 
     @Test
-    public void loginTest() {
-        // Открываем стабильный тестовый сайт
-        open("https://www.saucedemo.com/");
+    public void loginWithInvalidCredsTest() {
+        LoginPage loginPage = new LoginPage();
+        loginPage.clickLogin();
+        loginPage.verifyEmptyCredsLoginError();
 
-        // Проверяем, что заголовок видим
-        $(".login_logo").shouldBe(visible)
-                .shouldHave(text("Swag Labs"));
-
-        $("#user-name").shouldBe(visible)
-                .shouldHave(attribute("placeholder", "Username"));
-
-        $("#password").shouldBe(visible)
-                .shouldHave(attribute("placeholder", "Password"))
-                .shouldHave(attribute("type", "password"));
-
-        $("#login-button").shouldBe(visible).shouldBe(enabled)
-                .shouldHave(attribute("value", "Login"));
-
-        $("#user-name").setValue("standard_user").shouldHave(value("standard_user"));
-        $("#password").setValue("secret_sauce").shouldHave(value("secret_sauce"));
-        $("#login-button").click();
-        $(".inventory_list").shouldBe(visible);
+        LoginPageSteps loginSteps = new LoginPageSteps(loginPage);
+        loginSteps.loginWithInvalidCreds();
+        loginPage.verifyInvalidLoginError();
     }
 }
+
