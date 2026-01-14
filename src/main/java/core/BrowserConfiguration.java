@@ -3,16 +3,20 @@ package core;
 import com.codeborne.selenide.Configuration;
 
 public class BrowserConfiguration {
-    public void configureBrowser() {
-        Configuration.browser = Config.getBrowser();
-        Configuration.headless = Config.isHeadless();
+    public void configureBrowser(String browserName,
+                                 boolean headless,
+                                 String remoteUrl) {
 
-        if (Configuration.browser == null || Configuration.browser.isEmpty()) {
-            Configuration.browser = "chrome";
-        }
-        String remoteUrl = Config.getRemote();
+        Configuration.browser =
+                (browserName == null || browserName.isEmpty())
+                        ? "chrome"
+                        : browserName;
+
+        Configuration.headless = headless;
+
         if (remoteUrl != null && !remoteUrl.isEmpty()) {
             Configuration.remote = remoteUrl;
         }
     }
 }
+

@@ -2,6 +2,7 @@ package pages;
 
 import com.codeborne.selenide.SelenideElement;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.WebDriverRunner.url;
@@ -17,7 +18,7 @@ public class ProductPage {
     }
 
     public void verifyProductTitle(String expectedTitle) {
-        productTitle.shouldBe(visible).shouldHave(com.codeborne.selenide.Condition.text(expectedTitle));
+        productTitle.shouldBe(visible).shouldHave(text(expectedTitle));
     }
 
     public void clickBackButton() {

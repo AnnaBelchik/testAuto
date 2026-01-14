@@ -1,20 +1,9 @@
 package core;
 
-import java.io.InputStream;
 import java.util.Properties;
 
-public class CredentialsReader {
-    private static final Properties properties = new Properties();
-
-    static {
-        try (InputStream is = CredentialsReader.class
-                .getClassLoader()
-                .getResourceAsStream("user.properties")) {
-            properties.load(is);
-        } catch (Exception e) {
-            throw new RuntimeException("Cannot load credentials.properties", e);
-        }
-    }
+public class CredentialsReader extends ConfigBase {
+    private static final Properties properties = loadProperties("user.properties");
 
     public static String getProperty(String key) {
         return System.getProperty(key, properties.getProperty(key));
@@ -35,5 +24,4 @@ public class CredentialsReader {
     public static String getInvalidPassword() {
         return getProperty("passwordInvalid");
     }
-
 }

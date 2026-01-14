@@ -1,24 +1,10 @@
 package core;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.Properties;
 
-public class Config {
-    private static final Properties properties = new Properties();
-
-    static {
-        try (InputStream input =
-                     Config.class
-                             .getClassLoader()
-                             .getResourceAsStream("selenide.properties")) {
-
-            properties.load(input);
-
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to load config.properties", e);
-        }
-    }
+public class Config extends ConfigBase {
+    private static final Properties properties =
+            loadProperties("selenide.properties");
 
     public static String getBrowser() {
         return properties.getProperty("browser");
@@ -28,4 +14,8 @@ public class Config {
         return Boolean.parseBoolean(properties.getProperty("headless"));
     }
 
+    public static String getRemote() {
+        return System.getProperty("remote",
+                properties.getProperty("remote"));
+    }
 }

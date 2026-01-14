@@ -23,23 +23,25 @@ public class DashboardPage {
     private final ElementsCollection productName = $$(".inventory_item_name");
     private final ElementsCollection productImg = $$(".inventory_item_img");
 
-    List<String> expectedOptions = List.of(
+    private final static List<String> expectedOptions = List.of(
             "Name (A to Z)",
             "Name (Z to A)",
             "Price (low to high)",
             "Price (high to low)"
     );
+    private static final String OPTION_NAME_FROM_Z_TO_A =
+            "Name (Z to A)";
 
-    public void verifyDashboardPageVisible(){
+    public void verifyDashboardPageVisible() {
         inventoryList.shouldBe(visible);
     }
 
-    public void verifySortDropdown(){
+    public void verifySortDropdown() {
         verifySortContainerVisible();
         verifySortOptions();
     }
 
-    public void verifySortContainerVisible(){
+    public void verifySortContainerVisible() {
         sortDropdown.shouldBe(visible);
     }
 
@@ -47,8 +49,8 @@ public class DashboardPage {
         sortDropdown.$$("option").shouldHave(texts(expectedOptions));
     }
 
-    public void sortFromZToA(){
-        sortDropdown.selectOption("Name (Z to A)");
+    public void sortFromZToA() {
+        sortDropdown.selectOption(OPTION_NAME_FROM_Z_TO_A);
         List<String> actualNames = productName.texts();
 
         List<String> expectedNames = actualNames.stream()
@@ -62,15 +64,15 @@ public class DashboardPage {
         return productName.first().text();
     }
 
-    public void openInfoProductByName(){
+    public void openInfoProductByName() {
         productName.first().click();
     }
 
-    public void openInfoProductByImg(){
+    public void openInfoProductByImg() {
         productImg.first().click();
     }
 
-    public void hoverProductTitle(){
+    public void hoverProductTitle() {
         SelenideElement firstProduct = productName.first();
         Actions actions = new Actions(WebDriverRunner.getWebDriver());
         actions.moveToElement(firstProduct).perform();

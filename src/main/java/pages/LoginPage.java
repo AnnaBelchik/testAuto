@@ -34,61 +34,61 @@ public class LoginPage {
         verifyLoginButtonText();
     }
 
-    public void verifyInvalidLoginError(){
+    public void verifyInvalidLoginError() {
         verifyLoginErrorMessageVisible();
         verifyInvalidLoginErrorMessageText();
     }
 
-    public void verifyEmptyCredsLoginError(){
+    public void verifyEmptyCredsLoginError() {
         verifyLoginErrorMessageVisible();
         verifyEmptyCredsErrorMessageText();
     }
 
-    public void verifyLoginLogoVisible(){
+    public void verifyLoginLogoVisible() {
         logo.shouldBe(visible);
     }
 
-    public void verifyLoginLogoText(){
+    public void verifyLoginLogoText() {
         logo.shouldHave(text(LOGIN_LOGO_TEXT));
     }
 
-    public void verifyLoginUsernameFieldVisible(){
+    public void verifyLoginUsernameFieldVisible() {
         usernameField.shouldBe(visible);
     }
 
-    public void verifyLoginUsernameFieldPlaceholder(){
+    public void verifyLoginUsernameFieldPlaceholder() {
         usernameField.shouldHave(attribute("placeholder", USERNAME_PLACEHOLDER));
     }
 
-    public void verifyLoginPasswordFieldVisible(){
+    public void verifyLoginPasswordFieldVisible() {
         passwordField.shouldBe(visible);
     }
 
-    public void verifyLoginPasswordFieldPlaceholder(){
+    public void verifyLoginPasswordFieldPlaceholder() {
         passwordField.shouldHave(attribute("placeholder", PASSWORD_PLACEHOLDER));
     }
 
-    public void verifyLoginPasswordFieldType(){
+    public void verifyLoginPasswordFieldType() {
         passwordField.shouldHave(attribute("type", "password"));
     }
 
-    public void verifyLoginButtonVisible(){
+    public void verifyLoginButtonVisible() {
         loginButton.shouldBe(visible);
     }
 
-    public void verifyLoginButtonEnabled(){
+    public void verifyLoginButtonEnabled() {
         loginButton.shouldBe(enabled);
     }
 
-    public void verifyLoginButtonText(){
+    public void verifyLoginButtonText() {
         loginButton.shouldHave(attribute("value", LOGIN_BUTTON_TEXT));
     }
 
-    public void verifyLoginErrorMessageVisible(){
+    public void verifyLoginErrorMessageVisible() {
         errorMessage.shouldBe(visible);
     }
 
-    public void verifyInvalidLoginErrorMessageText(){
+    public void verifyInvalidLoginErrorMessageText() {
         errorMessage.shouldHave(text(INVALID_CREDENTIALS_ERROR));
     }
 

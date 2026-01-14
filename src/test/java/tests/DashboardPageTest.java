@@ -12,12 +12,12 @@ import steps.LoginPageSteps;
 
 import static com.codeborne.selenide.Selenide.back;
 
-public class DashboardPageTest extends BaseTest{
+public class DashboardPageTest extends BaseTest {
 
     private LoginPage loginPage;
 
     @BeforeMethod
-    public void loginWithValidCreds(){
+    public void loginWithValidCreds() {
         loginPage = new LoginPage();
         LoginPageSteps loginPageSteps = new LoginPageSteps(loginPage);
         loginPageSteps.loginWithValidCreds();
@@ -52,7 +52,7 @@ public class DashboardPageTest extends BaseTest{
     }
 
     @Test
-    public void openFullInfoProductTest(){
+    public void openFullInfoProductTest() {
         DashboardPage dashboardPage = new DashboardPage();
         String expectedTitle = dashboardPage.getFirstProductTitle();
         dashboardPage.openInfoProductByName();
@@ -67,7 +67,7 @@ public class DashboardPageTest extends BaseTest{
     }
 
     @Test
-    public void openLinkedInTest(){
+    public void openLinkedInTest() {
         FooterComponent footer = new FooterComponent();
 
         footer.scrollToLinkedinIcon();
@@ -76,7 +76,7 @@ public class DashboardPageTest extends BaseTest{
     }
 
     @Test
-    public void hoverProductTitleTest(){
+    public void hoverProductTitleTest() {
         DashboardPage dashboardPage = new DashboardPage();
         dashboardPage.hoverProductTitle();
     }
