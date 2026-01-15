@@ -1,6 +1,7 @@
 package pages;
 
 import com.codeborne.selenide.SelenideElement;
+import enums.Attributes;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.$;
@@ -20,6 +21,7 @@ public class LoginPage {
     private static final String USERNAME_PLACEHOLDER = "Username";
     private static final String PASSWORD_PLACEHOLDER = "Password";
     private static final String LOGIN_BUTTON_TEXT = "Login";
+    private static final String PASSWORD_TYPE = "password";
 
     public void verifyLoginPageElements() {
         verifyLoginLogoVisible();
@@ -57,7 +59,7 @@ public class LoginPage {
     }
 
     public void verifyLoginUsernameFieldPlaceholder() {
-        usernameField.shouldHave(attribute("placeholder", USERNAME_PLACEHOLDER));
+        usernameField.shouldHave(attribute(Attributes.PLACEHOLDER.getName(), USERNAME_PLACEHOLDER));
     }
 
     public void verifyLoginPasswordFieldVisible() {
@@ -65,11 +67,11 @@ public class LoginPage {
     }
 
     public void verifyLoginPasswordFieldPlaceholder() {
-        passwordField.shouldHave(attribute("placeholder", PASSWORD_PLACEHOLDER));
+        passwordField.shouldHave(attribute(Attributes.PLACEHOLDER.getName(), PASSWORD_PLACEHOLDER));
     }
 
     public void verifyLoginPasswordFieldType() {
-        passwordField.shouldHave(attribute("type", "password"));
+        passwordField.shouldHave(attribute(Attributes.TYPE.getName(), PASSWORD_TYPE));
     }
 
     public void verifyLoginButtonVisible() {
@@ -81,7 +83,7 @@ public class LoginPage {
     }
 
     public void verifyLoginButtonText() {
-        loginButton.shouldHave(attribute("value", LOGIN_BUTTON_TEXT));
+        loginButton.shouldHave(attribute(Attributes.VALUE.getName(), LOGIN_BUTTON_TEXT));
     }
 
     public void verifyLoginErrorMessageVisible() {

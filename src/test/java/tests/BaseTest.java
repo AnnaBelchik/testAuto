@@ -1,7 +1,8 @@
 package tests;
 
 import core.BrowserConfiguration;
-import org.testng.annotations.*;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static com.codeborne.selenide.Selenide.open;
@@ -9,23 +10,9 @@ import static com.codeborne.selenide.Selenide.open;
 public class BaseTest {
     BrowserConfiguration browserConfiguration = new BrowserConfiguration();
 
-
-    @Parameters({"browser", "headless"})
-    @BeforeTest
-    public void setUp(@Optional("chrome") String browser,
-                      @Optional("true") boolean headless) {
-
-        String remoteUrl = "http://localhost:4444";
-
-        browserConfiguration.configureBrowser(
-                browser,
-                headless,
-                remoteUrl
-        );
-    }
-
     @BeforeMethod
-    public void openSite() {
+    public void setUp() {
+        browserConfiguration.configureBrowser();
         open("https://www.saucedemo.com/");
     }
 

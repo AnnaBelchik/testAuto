@@ -18,4 +18,8 @@ public class Config extends ConfigBase {
         return System.getProperty("remote",
                 properties.getProperty("remote"));
     }
+
+    public static boolean isRemote() {
+        return getRemote() != null && !getRemote().isEmpty();
+    }
 }
