@@ -1,9 +1,9 @@
 package ui.tests;
 
-import ui.components.FooterComponent;
-import ui.components.SideMenuComponent;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import ui.components.FooterComponent;
+import ui.components.SideMenuComponent;
 import ui.pages.AboutPage;
 import ui.pages.DashboardPage;
 import ui.pages.LoginPage;

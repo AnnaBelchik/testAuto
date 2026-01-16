@@ -1,8 +1,8 @@
 package ui.tests;
 
-import ui.core.BrowserConfiguration;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import ui.core.BrowserConfiguration;
 
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 import static com.codeborne.selenide.Selenide.open;
