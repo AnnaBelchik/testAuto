@@ -1,4 +1,4 @@
-package enums;
+package ui.enums;
 
 
 public enum Attributes {

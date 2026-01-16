@@ -1,4 +1,4 @@
-package core;
+package ui.core;
 
 import java.io.IOException;
 import java.io.InputStream;

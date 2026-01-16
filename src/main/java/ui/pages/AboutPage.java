@@ -1,4 +1,4 @@
-package pages;
+package ui.pages;
 
 import static com.codeborne.selenide.Selenide.title;
 import static com.codeborne.selenide.WebDriverRunner.url;

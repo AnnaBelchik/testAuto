@@ -1,4 +1,4 @@
-package components;
+package ui.components;
 
 import com.codeborne.selenide.SelenideElement;
 

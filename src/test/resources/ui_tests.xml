@@ -2,13 +2,13 @@
 <suite name="ui_tests" thread-count="2" parallel="tests">
     <test name="LoginTests" parallel="classes" thread-count="2">
         <classes>
-            <class name="tests.LoginPageTest"/>
+            <class name="ui.tests.LoginPageTest"/>
         </classes>
     </test>
 
     <test name="DashboardTests" parallel="classes" thread-count="2">
         <classes>
-            <class name="tests.DashboardPageTest"/>
+            <class name="ui.tests.DashboardPageTest"/>
         </classes>
     </test>
 </suite>

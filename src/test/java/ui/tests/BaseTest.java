@@ -1,6 +1,6 @@
-package tests;
+package ui.tests;
 
-import core.BrowserConfiguration;
+import ui.core.BrowserConfiguration;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 

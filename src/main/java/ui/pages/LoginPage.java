@@ -1,7 +1,7 @@
-package pages;
+package ui.pages;
 
 import com.codeborne.selenide.SelenideElement;
-import enums.Attributes;
+import ui.enums.Attributes;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.$;
