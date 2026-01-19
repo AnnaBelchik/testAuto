@@ -1,5 +1,10 @@
 package api.models;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+
+@AllArgsConstructor
+@Builder
 public class Category {
     private long id;
     private String name;
