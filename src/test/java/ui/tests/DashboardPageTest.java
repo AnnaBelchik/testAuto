@@ -1,14 +1,14 @@
-package tests;
+package ui.tests;
 
-import components.FooterComponent;
-import components.SideMenuComponent;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import pages.AboutPage;
-import pages.DashboardPage;
-import pages.LoginPage;
-import pages.ProductPage;
-import steps.LoginPageSteps;
+import ui.components.FooterComponent;
+import ui.components.SideMenuComponent;
+import ui.pages.AboutPage;
+import ui.pages.DashboardPage;
+import ui.pages.LoginPage;
+import ui.pages.ProductPage;
+import ui.steps.LoginPageSteps;
 
 import static com.codeborne.selenide.Selenide.back;
 

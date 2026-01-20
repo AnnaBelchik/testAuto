@@ -1,9 +1,9 @@
-package tests;
+package ui.tests;
 
 import org.testng.annotations.Test;
-import pages.DashboardPage;
-import pages.LoginPage;
-import steps.LoginPageSteps;
+import ui.pages.DashboardPage;
+import ui.pages.LoginPage;
+import ui.steps.LoginPageSteps;
 
 public class LoginPageTest extends BaseTest {
 

@@ -1,8 +1,8 @@
-package steps;
+package ui.steps;
 
-import pages.LoginPage;
+import ui.pages.LoginPage;
 
-import static core.CredentialsReader.*;
+import static ui.core.CredentialsReader.*;
 
 public class LoginPageSteps {
     private final LoginPage loginPage;

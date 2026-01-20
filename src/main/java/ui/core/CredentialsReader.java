@@ -1,4 +1,4 @@
-package core;
+package ui.core;
 
 import java.util.Properties;
 
