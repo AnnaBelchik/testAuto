@@ -29,30 +29,21 @@ jobs:
         cache: maven
     - name: Build with Maven
       run: mvn clean verify -DDB_USERNAME=${{ secrets.DB_USERNAME }} -DDB_PASSWORD=${{ secrets.DB_PASSWORD }}
-      
-    - name: Upload build artifacts 
-      if: success()
-      uses: actions/upload-artifact@v4
-      with:
-        name: my-app-artifacts
-        path: target/*.jar
          
-    - name: Upload test reports
-      if: always()
+    - name: Upload Allure results
       uses: actions/upload-artifact@v4
       with:
-        name: test-reports
-        path: target/surefire-reports/**/*.xml
-              
-    - name: Upload screenshots
+        name: allure-results
+        path: target/allure-results
+
+    - name: Generate Allure Report
+      run: |
+        mvn allure:report
+      continue-on-error: true 
+
+    - name: Upload Allure HTML
       uses: actions/upload-artifact@v4
       with:
-        name: test-screenshots
-        path: build/reports/tests/**/*.png
-        
-    - name: Upload HTML reports
-      uses: actions/upload-artifact@v4
-      with:
-        name: test-html
-        path: build/reports/tests/**/*.html
+        name: allure-report
+        path: target/site/allure-maven-plugin
 
