@@ -76,9 +76,12 @@
     </dependencies>
 
     <build>
-        <filters>
-            <filter>src/main/resources/user.properties</filter>
-        </filters>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
