@@ -43,6 +43,16 @@ jobs:
       with:
         name: test-reports
         path: target/surefire-reports/**/*.xml
-              build/reports/tests/**/*.png
-              build/reports/tests/**/*.html
+              
+    - name: Upload screenshots
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-screenshots
+        path: build/reports/tests/**/*.png
+        
+    - name: Upload HTML reports
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-html
+        path: build/reports/tests/**/*.html
 
