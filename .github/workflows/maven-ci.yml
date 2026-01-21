@@ -32,14 +32,14 @@ jobs:
       
     - name: Upload build artifacts 
       if: success()
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: my-app-artifacts
         path: target/*.jar
          
     - name: Upload test reports
       if: always()
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: test-reports
         path: target/surefire-reports/**/*.xml
