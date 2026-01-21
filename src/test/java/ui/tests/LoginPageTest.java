@@ -1,10 +1,12 @@
 package ui.tests;
 
+import io.qameta.allure.Epic;
 import org.testng.annotations.Test;
 import ui.pages.DashboardPage;
 import ui.pages.LoginPage;
 import ui.steps.LoginPageSteps;
 
+@Epic("Login functionality")
 public class LoginPageTest extends BaseTest {
 
     @Test
