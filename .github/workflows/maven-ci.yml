@@ -31,6 +31,7 @@ jobs:
       run: mvn clean verify -DDB_USERNAME=${{ secrets.DB_USERNAME }} -DDB_PASSWORD=${{ secrets.DB_PASSWORD }}
 
     - name: Check Allure results folder
+      if: always()
       run: |
         echo "Listing files in target/allure-results:"
         ls -l target/allure-results || echo "Folder not found"
@@ -43,6 +44,7 @@ jobs:
         path: target/allure-results
     
     - name: Generate Allure Report
+      if: always()
       run: |
         mvn allure:report
       continue-on-error: true 
