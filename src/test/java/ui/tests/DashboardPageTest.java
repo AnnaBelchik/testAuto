@@ -1,5 +1,6 @@
 package ui.tests;
 
+import io.qameta.allure.Epic;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import ui.components.FooterComponent;
@@ -12,6 +13,7 @@ import ui.steps.LoginPageSteps;
 
 import static com.codeborne.selenide.Selenide.back;
 
+@Epic("Dashboard functionality")
 public class DashboardPageTest extends BaseTest {
 
     private LoginPage loginPage;
