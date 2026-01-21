@@ -46,4 +46,6 @@ jobs:
       with:
         name: test-reports
         path: target/surefire-reports/**/*.xml
+              build/reports/tests/**/*.png
+              build/reports/tests/**/*.html
 
