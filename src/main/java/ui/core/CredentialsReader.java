@@ -5,8 +5,13 @@ import java.util.Properties;
 public class CredentialsReader extends ConfigBase {
     private static final Properties properties = loadProperties("user.properties");
 
-    public static String getProperty(String key) {
-        return System.getProperty(key, properties.getProperty(key));
+    private static String getProperty(String key) {
+        String fromSystem = System.getProperty(key);
+        if (fromSystem != null && !fromSystem.isBlank()) {
+            return fromSystem;
+        }
+
+        return properties.getProperty(key);
     }
 
     public static String getUsername() {
