@@ -2,6 +2,7 @@
 <suite name="api_tests" thread-count="2" parallel="false">
     <listeners>
         <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="ui.listeners.AllureSelenideListener"/>
     </listeners>
     <test name="PetStore Tests">
         <packages>

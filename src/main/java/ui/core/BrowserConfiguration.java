@@ -7,6 +7,8 @@ public class BrowserConfiguration {
         Configuration.browser = Config.getBrowser();
         Configuration.headless = Config.isHeadless();
         Configuration.timeout = 15000;
+        Configuration.screenshots = true;
+        Configuration.savePageSource = true;
 
         if (Config.isRemote()) {
             Configuration.remote = Config.getRemote();
